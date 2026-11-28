@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'slot_row.dart';
+
 class SlotMachine extends StatefulWidget {
   const SlotMachine({super.key});
 
@@ -37,6 +39,7 @@ class _SlotMachineState
       });
       return;
     }
+
     setState(() {
       _slot1 =
           _symbols[_random.nextInt(
@@ -58,7 +61,7 @@ class _SlotMachineState
         _coins -= 1;
         _message = _coins == 0
             ? 'Монеты закончились! ❌'
-            : 'Попробуй ещё раз  -1 монета';
+            : 'Попробуй ещё раз -1 монета';
       }
     });
   }
@@ -87,31 +90,13 @@ class _SlotMachineState
           ),
         ),
         const SizedBox(height: 40),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                _slot1,
-                width: 100,
-                height: 100,
-              ),
-              const SizedBox(width: 16),
-              Image.asset(
-                _slot2,
-                width: 100,
-                height: 100,
-              ),
-              const SizedBox(width: 16),
-              Image.asset(
-                _slot3,
-                width: 100,
-                height: 100,
-              ),
-            ],
-          ),
+
+        SlotRow(
+          slot1: _slot1,
+          slot2: _slot2,
+          slot3: _slot3,
         ),
+
         const SizedBox(height: 24),
         Text(
           _message,
